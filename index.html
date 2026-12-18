@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Desayunadero Avila</title>
 <meta name="claude:search" content="Menú digital para celular de un desayunadero colombiano, pensado para abrirse al escanear un código QR. Muestra empanadas, fritos y bebidas por categorías con precios, con animaciones suaves y vapor sobre el encabezado. Parecido a una carta de restaurante en línea.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Desayunadero Avila">
+<meta property="og:description" content="Mira nuestro menú: empanadas, papas, arepas, bandejas y bebidas.">
+<meta property="og:image" content="https://sergioavila1799.github.io/Menu/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://sergioavila1799.github.io/Menu/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Menú de Desayunadero Avila: empanadas, papas, arepas, bandejas y bebidas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chango&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
@@ -27,7 +36,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-b);fo
 <body>
 
 <style>
-header{background:#c8321e;color:#fff;padding:44px 20px 56px;text-align:center;position:relative;overflow:hidden}
+header{background:#c8321e;color:#fff;padding:44px 20px 60px;text-align:center;position:relative;overflow:hidden}
 header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:28px;background:var(--bg);border-radius:28px 28px 0 0}
 .steam{position:absolute;left:50%;top:6px;transform:translateX(-50%);width:120px;height:46px;opacity:.55}
 .steam path{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-dasharray:60;animation:rise 3.2s ease-in-out infinite}
@@ -35,6 +44,10 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:28p
 @keyframes rise{0%{stroke-dashoffset:60;opacity:0;transform:translateY(10px)}40%{opacity:1}100%{stroke-dashoffset:-60;opacity:0;transform:translateY(-8px)}}
 h1{font-family:var(--font-d);font-weight:400;font-size:2.1rem;line-height:1.1;margin:0 0 6px;animation:pop .7s cubic-bezier(.2,1.4,.4,1) both}
 .sub{margin:0;font-weight:700;color:#ffe9a8;animation:pop .7s .15s cubic-bezier(.2,1.4,.4,1) both}
+.info{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:16px;animation:pop .7s .3s cubic-bezier(.2,1.4,.4,1) both}
+.info a{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;padding:6px 14px;border-radius:99px;background:rgba(0,0,0,.18)}
+.info a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.info svg{width:18px;height:18px;flex:none;fill:none;stroke:#ffe9a8;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @keyframes pop{from{opacity:0;transform:scale(.85) translateY(10px)}to{opacity:1;transform:none}}
 </style>
 <header>
@@ -45,6 +58,16 @@ h1{font-family:var(--font-d);font-weight:400;font-size:2.1rem;line-height:1.1;ma
   </svg>
   <h1 id="name">Desayunadero Avila</h1>
   <p class="sub">Recién hecho, todos los días</p>
+  <div class="info">
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=Calle+25+%2318-44+Casa+Linda+Gir%C3%B3n+Santander+Colombia" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      <span>Calle 25 #18-44, barrio Casa Linda (Girón)</span>
+    </a>
+    <a href="tel:+573165383436">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+      <span>316 538 3436</span>
+    </a>
+  </div>
 </header>
 
 <style>
@@ -74,6 +97,7 @@ section h2::after{content:"";flex:1;height:3px;border-radius:3px;background:repe
 .dot svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .txt{flex:1;min-width:0}
 .txt b{display:block;font-weight:800;font-size:1.05rem}
+.tag{display:inline-block;margin-top:4px;padding:2px 10px;border-radius:99px;background:var(--gold);color:#2a1a14;font-size:.75rem;font-weight:800}
 .txt span{display:block;color:var(--muted);font-size:.88rem;max-height:0;overflow:hidden;opacity:0;transition:max-height .35s,opacity .35s,margin .35s}
 .item.plain{cursor:default}.item.open .txt span{max-height:80px;opacity:1;margin-top:3px}
 .price{flex:none;font-weight:800;font-size:1.05rem;color:var(--leaf);font-variant-numeric:tabular-nums}
@@ -104,10 +128,14 @@ const MENU = [
   { id:"bandejas", titulo:"Bandejas", icono:"M3 14h18 M5 14a7 7 0 0 0 14 0 M8 10h8 M10 7h4", items:[
     { n:"Pollo frito", d:"Con papa criolla en cascos.", p:13000 },
     { n:"Alas", d:"Con papa criolla en cascos.", p:13000 },
-    { n:"Chorizo", d:"Con papa criolla en cascos.", p:13000 },
-    { n:"Chorizo de pollo", d:"Con 2 huevos cocidos y papa criolla en cascos.", p:13000 },
+    { n:"Chorizo", d:"Con papa criolla en cascos.", p:10000 },
+    { n:"Chorizo de pollo", d:"Con 2 huevos cocidos y papa criolla en cascos.", p:10000 },
     { n:"Costillas de cerdo", d:"Con papa criolla en cascos.", p:13000 },
     { n:"Chicharrón", d:"Con papa criolla en cascos.", p:13000 }
+  ]},
+  { id:"finde", titulo:"Fin de semana", icono:"M5 8l7-4 7 4v8l-7 4-7-4z M5 8l7 4 7-4 M12 12v8", items:[
+    { n:"Tamales santandereanos", d:"Incluyen un pan cascarita.", p:8000, t:"Viernes a domingo" },
+    { n:"Buñuelos", d:"", p:3000, t:"Sábados y domingos" }
   ]},
   { id:"bebidas", titulo:"Bebidas", icono:"M7 4h10l-1 16H8z M7 9h10", items:[
     { n:"Naranjada", d:"", p:2000 },
@@ -123,6 +151,9 @@ const MENU = [
     { n:"Caldo de huevo y papa", d:"Suave, caliente y con cilantro.", p:null }
   ]}
 ];
+
+/* ordena cada categoría de menor a mayor precio (los "Pronto" quedan al final) */
+MENU.forEach(c => c.items.sort((a,b) => (a.p ?? Infinity) - (b.p ?? Infinity)));
 
 const fmt = v => v==null ? "Pronto" : "$" + v.toLocaleString("es-CO");
 const menu = document.getElementById("menu"), nav = document.getElementById("nav");
@@ -144,8 +175,9 @@ MENU.forEach(c => {
     el.className = "item"; el.style.setProperty("--i", i);
     el.tabIndex = 0; el.setAttribute("role","button");
     el.innerHTML = '<div class="dot"><svg viewBox="0 0 24 24"><path d="' + c.icono + '"/></svg></div>' +
-      '<div class="txt"><b></b><span></span></div><div class="price"></div>';
+      '<div class="txt"><b></b><small class="tag"></small><span></span></div><div class="price"></div>';
     el.querySelector("b").textContent = it.n;
+    const tg = el.querySelector(".tag"); if(it.t) tg.textContent = it.t; else tg.remove();
     el.querySelector("span").textContent = it.d; if(!it.d) el.classList.add("plain");
     el.querySelector(".price").textContent = fmt(it.p);
     const toggle = () => { if(it.d) el.classList.toggle("open"); };
