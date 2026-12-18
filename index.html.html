@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desayunadero Avila</title>
+<meta name="claude:search" content="Menú digital para celular de un desayunadero colombiano, pensado para abrirse al escanear un código QR. Muestra empanadas, fritos y bebidas por categorías con precios, con animaciones suaves y vapor sobre el encabezado. Parecido a una carta de restaurante en línea.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chango&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* Idea: carta vertical de celular, encabezado verde con vapor, tarjetas amarillas de fritos */
+:root{
+  --bg:#faf6ef; --card:#ffffff; --ink:#2a1a14; --muted:#6e5a50;
+  --leaf:#c8321e; --gold:#f2a900; --chili:#d7392b; --line:#eadfce;
+  --font-d:'Chango','Arial Black',sans-serif; --font-b:'Nunito','Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1512;--card:#271d18;--ink:#f6ece3;--muted:#c0aca1;--line:#3b2c25;--leaf:#ef6a52}}
+:root[data-theme="dark"]{--bg:#1c1512;--card:#271d18;--ink:#f6ece3;--muted:#c0aca1;--line:#3b2c25;--leaf:#ef6a52}
+:root{color-scheme:light dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-b);font-weight:500;line-height:1.4}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:#c8321e;color:#fff;padding:44px 20px 56px;text-align:center;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:28px;background:var(--bg);border-radius:28px 28px 0 0}
+.steam{position:absolute;left:50%;top:6px;transform:translateX(-50%);width:120px;height:46px;opacity:.55}
+.steam path{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-dasharray:60;animation:rise 3.2s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:.8s}.steam path:nth-child(3){animation-delay:1.6s}
+@keyframes rise{0%{stroke-dashoffset:60;opacity:0;transform:translateY(10px)}40%{opacity:1}100%{stroke-dashoffset:-60;opacity:0;transform:translateY(-8px)}}
+h1{font-family:var(--font-d);font-weight:400;font-size:2.1rem;line-height:1.1;margin:0 0 6px;animation:pop .7s cubic-bezier(.2,1.4,.4,1) both}
+.sub{margin:0;font-weight:700;color:#ffe9a8;animation:pop .7s .15s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.85) translateY(10px)}to{opacity:1;transform:none}}
+</style>
+<header>
+  <svg class="steam" viewBox="0 0 120 46" aria-hidden="true">
+    <path d="M25 44c-8-8 8-14 0-22s8-14 0-20"/>
+    <path d="M60 44c-8-8 8-14 0-22s8-14 0-20"/>
+    <path d="M95 44c-8-8 8-14 0-22s8-14 0-20"/>
+  </svg>
+  <h1 id="name">Desayunadero Avila</h1>
+  <p class="sub">Recién hecho, todos los días</p>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 12px;border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:800;font-size:.95rem;padding:8px 16px;border-radius:99px;background:var(--card);border:1.5px solid var(--line);transition:transform .2s,background .2s,color .2s}
+nav a:active{transform:scale(.94)}
+nav a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+nav a.on{background:var(--gold);border-color:var(--gold);color:#2a1a14}
+</style>
+<nav id="nav" aria-label="Categorías"></nav>
+
+<style>
+main{max-width:640px;margin:0 auto;padding:6px 16px 40px}
+.note{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--gold) 22%,var(--bg));font-size:.85rem;font-weight:700}
+section{padding-top:22px;scroll-margin-top:64px}
+section h2{font-family:var(--font-d);font-weight:400;font-size:1.5rem;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+section h2::after{content:"";flex:1;height:3px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--gold) 0 10px,transparent 10px 16px)}
+.list{display:grid;gap:10px}
+.item{display:flex;gap:12px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;
+  animation:up .55s cubic-bezier(.2,.9,.3,1) both;animation-delay:calc(var(--i)*70ms);transition:transform .2s,box-shadow .2s,border-color .2s}
+.item:active{transform:scale(.98)}
+.item.open{border-color:var(--gold);box-shadow:0 6px 18px rgba(242,169,0,.25)}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.dot{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--gold) 28%,var(--card));transition:transform .4s}
+.item.open .dot{transform:rotate(360deg) scale(1.1)}
+.dot svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.txt{flex:1;min-width:0}
+.txt b{display:block;font-weight:800;font-size:1.05rem}
+.txt span{display:block;color:var(--muted);font-size:.88rem;max-height:0;overflow:hidden;opacity:0;transition:max-height .35s,opacity .35s,margin .35s}
+.item.plain{cursor:default}.item.open .txt span{max-height:80px;opacity:1;margin-top:3px}
+.price{flex:none;font-weight:800;font-size:1.05rem;color:var(--leaf);font-variant-numeric:tabular-nums}
+.soon .price{color:#a86b00;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 16px 36px}
+</style>
+<main>
+  <div id="menu"></div>
+</main>
+<footer>Toca un producto para ver qué lleva</footer>
+
+<script>
+/* EDITA AQUÍ: nombre, categorías, productos y precios */
+const NEGOCIO = "Desayunadero Avila";
+const MENU = [
+  { id:"empanadas", titulo:"Empanadas", icono:"M4 15a8 8 0 0 1 16 0z M3 15h18 M8 11l1 2 M12 10v3 M16 11l-1 2", items:[
+    { n:"Empanada de pollo y queso", d:"Rellena de pollo y queso.", p:5000 },
+    { n:"Empanada de arroz y pollo de yuca", d:"Masa de yuca con arroz y pollo.", p:5000 },
+    { n:"Empanada mixta de yuca", d:"Carne, arroz, pollo, huevo y hogao.", p:5000 },
+    { n:"Empanada mixta de trigo", d:"Carne, arroz, pollo, huevo y hogao.", p:5000 }
+  ]},
+  { id:"fritos", titulo:"Papas y arepas", icono:"M12 3c3 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z", items:[
+    { n:"Papa mixta", d:"Carne, arroz, pollo, huevo y hogao.", p:5000 },
+    { n:"Papa ranchera", d:"Pollo, salchicha y huevo.", p:5000 },
+    { n:"Arepa solo pollo", d:"Pollo bañado con nuestra salsa.", p:6000 },
+    { n:"Arepa ranchera", d:"Pollo con salchicha y nuestra salsa.", p:6000 }
+  ]},
+  { id:"bandejas", titulo:"Bandejas", icono:"M3 14h18 M5 14a7 7 0 0 0 14 0 M8 10h8 M10 7h4", items:[
+    { n:"Pollo frito", d:"Con papa criolla en cascos.", p:13000 },
+    { n:"Alas", d:"Con papa criolla en cascos.", p:13000 },
+    { n:"Chorizo", d:"Con papa criolla en cascos.", p:13000 },
+    { n:"Chorizo de pollo", d:"Con 2 huevos cocidos y papa criolla en cascos.", p:13000 },
+    { n:"Costillas de cerdo", d:"Con papa criolla en cascos.", p:13000 },
+    { n:"Chicharrón", d:"Con papa criolla en cascos.", p:13000 }
+  ]},
+  { id:"bebidas", titulo:"Bebidas", icono:"M7 4h10l-1 16H8z M7 9h10", items:[
+    { n:"Naranjada", d:"", p:2000 },
+    { n:"Jugo de mora", d:"", p:2000 },
+    { n:"Avena", d:"", p:3000 },
+    { n:"Coca-Cola personal", d:"", p:4000 },
+    { n:"Coca-Cola litro", d:"", p:6000 },
+    { n:"Tinto", d:"", p:1500 },
+    { n:"Café en leche", d:"", p:2000 }
+  ]},
+  { id:"caldos", titulo:"Caldos", soon:true, icono:"M3 11h18a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8z M8 7c0-1.5 1.5-1.5 1.5-3 M13 7c0-1.5 1.5-1.5 1.5-3", items:[
+    { n:"Caldo de costilla", d:"Para las mañanas de frío.", p:null },
+    { n:"Caldo de huevo y papa", d:"Suave, caliente y con cilantro.", p:null }
+  ]}
+];
+
+const fmt = v => v==null ? "Pronto" : "$" + v.toLocaleString("es-CO");
+const menu = document.getElementById("menu"), nav = document.getElementById("nav");
+document.getElementById("name").textContent = NEGOCIO;
+document.title = "Menú " + NEGOCIO;
+
+MENU.forEach(c => {
+  const a = document.createElement("a");
+  a.href = "#" + c.id; a.textContent = c.titulo; a.dataset.id = c.id;
+  a.addEventListener("click", e => { e.preventDefault(); document.getElementById(c.id).scrollIntoView({behavior:"smooth"}); });
+  nav.appendChild(a);
+
+  const s = document.createElement("section");
+  s.id = c.id;
+  s.innerHTML = '<h2>' + c.titulo + '</h2><div class="list' + (c.soon ? ' soon' : '') + '"></div>';
+  const list = s.querySelector(".list");
+  c.items.forEach((it, i) => {
+    const el = document.createElement("div");
+    el.className = "item"; el.style.setProperty("--i", i);
+    el.tabIndex = 0; el.setAttribute("role","button");
+    el.innerHTML = '<div class="dot"><svg viewBox="0 0 24 24"><path d="' + c.icono + '"/></svg></div>' +
+      '<div class="txt"><b></b><span></span></div><div class="price"></div>';
+    el.querySelector("b").textContent = it.n;
+    el.querySelector("span").textContent = it.d; if(!it.d) el.classList.add("plain");
+    el.querySelector(".price").textContent = fmt(it.p);
+    const toggle = () => { if(it.d) el.classList.toggle("open"); };
+    el.addEventListener("click", toggle);
+    el.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle();} });
+    list.appendChild(el);
+  });
+  menu.appendChild(s);
+});
+
+/* resalta la categoría que se está viendo */
+const links = [...nav.querySelectorAll("a")];
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if(e.isIntersecting){
+    links.forEach(l => l.classList.toggle("on", l.dataset.id === e.target.id));
+    const on = nav.querySelector(".on"); if(on) nav.scrollTo({left:on.offsetLeft-16, behavior:"smooth"});
+  }});
+}, { rootMargin:"-30% 0px -60% 0px" });
+document.querySelectorAll("section").forEach(s => io.observe(s));
+links[0].classList.add("on");
+</script>
+</body>
+</html>
